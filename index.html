@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignment</title>
+</head>
+<body>
+
+    <h1>Shopping List</h1>
+
+    <input type="text" id="myItem">
+    <button onclick="addItem()">Add Item</button>
+
+    <div id="listDiv"></div>
+    <div id="totalDiv"></div>
+
+    <script>
+    
+        let list = ["Milk", "Bread", "Eggs", "Rice", "Sugar"];
+
+        function showList() {
+            let myDiv = document.getElementById("listDiv");
+            myDiv.innerHTML = "";
+
+            for (let i = 0; i < list.length; i++) {
+                myDiv.innerHTML = myDiv.innerHTML + list[i] + "<br>";
+            }
+
+            let totalDiv = document.getElementById("totalDiv");
+            totalDiv.innerHTML = "Total Items: " + list.length;
+        }
+        function addItem() {
+            let input = document.getElementById("myItem");
+            let text = input.value;
+
+            if (text != "") {
+                list.push(text); 
+                showList();      
+                input.value = "";
+            }
+        }
+
+        showList();
+    </script>
+
+</body>
+</html>
